@@ -1,0 +1,15 @@
+torch==2.4.1
+torchvision==0.19.1
+torchaudio==2.4.1
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+openai-whisper==20250625
+mediapipe==0.10.14
+opencv-python-headless==4.11.0.86
+jiwer==4.0.0
+python_speech_features==0.6
+pytorch-lightning==2.4.0
+sentencepiece==0.2.2
+scikit-image==0.25.2

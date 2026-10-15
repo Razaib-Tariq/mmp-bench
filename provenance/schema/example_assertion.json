@@ -1,0 +1,46 @@
+{
+  "label": "org.mmpbench.persona",
+  "data": {
+    "prov:entity": {
+      "AvatarFaceAsset": "sha256:3f9c2a7d41e05b86c1d24e9f0a7b3c58:2b9e427468c269b599b901af4c98618338a809ca05ebec8cd659f56fa7a49fa5",
+      "VoiceModelLineage": "sha256:a17e04c95d3b28f6e0c9b4d2715a8e33:22af96413638e3a86d0a945e60812b8a01561ec650eb87ec950a68c14e421cf3",
+      "BehaviorProfile": "sha256:5d0b8e2f9a4c71e3b6d05f8a2c9e4b17:62eaebfa049dae50f08d83468a6d07e55d712ebbde143cb6a8c8cda1901ef654"
+    },
+    "prov:activity": [
+      {
+        "name": "VoiceCloneFineTune",
+        "used": [
+          "VoiceModelLineage"
+        ],
+        "wasAssociatedWith": [
+          "tts-tool"
+        ]
+      },
+      {
+        "name": "LipSyncRetarget",
+        "used": [
+          "AvatarFaceAsset"
+        ],
+        "wasAssociatedWith": [
+          "lipsync-tool"
+        ]
+      }
+    ],
+    "prov:agent": [
+      {
+        "id": "tts-tool",
+        "type": "tool",
+        "version": "1.0"
+      },
+      {
+        "id": "lipsync-tool",
+        "type": "tool",
+        "version": "1.0"
+      },
+      {
+        "id": "operator-1",
+        "type": "operator"
+      }
+    ]
+  }
+}

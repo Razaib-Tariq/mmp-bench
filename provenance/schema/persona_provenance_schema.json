@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mmp-bench:persona-provenance:1.0",
+  "title": "Persona Provenance Schema",
+  "description": "Data of the C2PA custom assertion with label org.mmpbench.persona. It records the identity facets a persona uses (face asset, voice model lineage, behavior profile) as W3C PROV entities, the activities that produced them, and the tools and operators as agents. The assertion is part of a signed C2PA manifest, so it inherits the manifest's hard binding and signer trust. Facets are referenced by salted hashes so the assertion cannot be used to link a person across platforms.",
+  "x-c2pa-assertion-label": "org.mmpbench.persona",
+  "type": "object",
+  "required": ["prov:entity", "prov:activity", "prov:agent"],
+  "additionalProperties": false,
+  "properties": {
+    "prov:entity": {
+      "description": "Identity facets of the persona, each given by a facet reference.",
+      "type": "object",
+      "properties": {
+        "AvatarFaceAsset": {"$ref": "#/$defs/facetRef", "description": "Face asset (enrolled face, avatar mesh or texture) the persona shows."},
+        "VoiceModelLineage": {"$ref": "#/$defs/facetRef", "description": "Voice model or recording the persona's voice derives from."},
+        "BehaviorProfile": {"$ref": "#/$defs/facetRef", "description": "Behavior or motion profile the persona is driven by."}
+      },
+      "additionalProperties": {"$ref": "#/$defs/facetRef"}
+    },
+    "prov:activity": {
+      "description": "Activities that produced or edited the persona, in order.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/activity"}
+    },
+    "prov:agent": {
+      "description": "Tools and operators the activities are attributed to.",
+      "type": "array",
+      "items": {"$ref": "#/$defs/agent"}
+    },
+    "consent": {
+      "description": "Optional reference to a consent record held by the platform for the facets above.",
+      "type": "object",
+      "required": ["ref"],
+      "properties": {
+        "ref": {"type": "string", "minLength": 1},
+        "scope": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "facetRef": {
+      "description": "Salted hash of the facet, sha256:<salt hex>:<digest hex> with digest = SHA-256(salt || facet identifier). The benchmark items use placeholder references <facet>#<item index>.",
+      "type": "string",
+      "oneOf": [
+        {"pattern": "^sha256:[0-9a-f]{32}:[0-9a-f]{64}$"},
+        {"pattern": "^[a-z]+#[0-9]+$"}
+      ]
+    },
+    "activity": {
+      "oneOf": [
+        {"type": "string", "description": "Activity name, for example Capture, VoiceCloneFineTune or LipSyncRetarget."},
+        {
+          "type": "object",
+          "required": ["name"],
+          "properties": {
+            "name": {"type": "string"},
+            "used": {"type": "array", "items": {"type": "string"}, "description": "Names of prov:entity facets the activity used."},
+            "wasAssociatedWith": {"type": "array", "items": {"type": "string"}, "description": "Agent identifiers."},
+            "endedAtTime": {"type": "string", "format": "date-time"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "agent": {
+      "oneOf": [
+        {"type": "string", "description": "Tool or operator identifier."},
+        {
+          "type": "object",
+          "required": ["id"],
+          "properties": {
+            "id": {"type": "string"},
+            "type": {"enum": ["tool", "operator"]},
+            "version": {"type": "string"}
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
